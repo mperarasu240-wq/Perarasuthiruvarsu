@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import paramiko; ssh = paramiko.SSHClient(); ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy()); ssh.connect('68.178.168.196', username='ailearner', password='rpsitaids#1', timeout=20); stdin, stdout, stderr = ssh.exec_command('echo CONNECTED_OK && uname -a'); print('OUT:' + stdout.read().decode()); ssh.close(); print('SUCCESS')
+                                                                                                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ELCOT\AppData\Local\Programs\Python\Python314\Lib\site-packages\paramiko\client.py", line 477, in connect
+    self._auth(
+    ~~~~~~~~~~^
+        username,
+        ^^^^^^^^^
+    ...<5 lines>...
+        passphrase,
+        ^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\ELCOT\AppData\Local\Programs\Python\Python314\Lib\site-packages\paramiko\client.py", line 779, in _auth
+    raise saved_exception
+  File "C:\Users\ELCOT\AppData\Local\Programs\Python\Python314\Lib\site-packages\paramiko\client.py", line 766, in _auth
+    self._transport.auth_password(username, password)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ELCOT\AppData\Local\Programs\Python\Python314\Lib\site-packages\paramiko\transport.py", line 1529, in auth_password
+    return self.auth_handler.wait_for_response(my_event)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\ELCOT\AppData\Local\Programs\Python\Python314\Lib\site-packages\paramiko\auth_handler.py", line 227, in wait_for_response
+    raise e
+paramiko.ssh_exception.AuthenticationException: Authentication failed.

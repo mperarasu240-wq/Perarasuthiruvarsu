@@ -1,0 +1,10 @@
+=== SOCKET TEST ===
+Port 22 CLOSED/ERROR: timed out
+
+=== SSH AUTH TEST ===
+CONNECTION ERROR: SSHException: Error reading SSH protocol banner
+
+=== SSH KEY CHECK ===
+.ssh dir exists at C:\Users\ELCOT/.ssh
+  known_hosts
+  known_hosts.old

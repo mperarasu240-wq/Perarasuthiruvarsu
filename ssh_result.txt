@@ -1,0 +1,4 @@
+SUCCESS:
+CONNECTED
+ailearner
+Linux 196.168.178.68.host.secureserver.net 6.12.95+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.95-1 (2026-07-04) x86_64 GNU/Linux
