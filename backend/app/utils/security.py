@@ -20,13 +20,13 @@ def hash_password(password: str) -> str:
 
 def verify_password(plain: str, hashed: str) -> bool:
     """Verify a plain-text password against a bcrypt hash.
-    Both the plain and hashed inputs are truncated to 72 bytes
-    before comparison, matching the hashing behaviour."""
+    The plain input is truncated to 72 bytes before comparison,
+    matching the hashing behaviour.  The hash itself is never
+    truncated because that would corrupt the bcrypt format."""
     encoded_plain = plain.encode("utf-8")
     if len(encoded_plain) > BCRYPT_MAX_BYTES:
         encoded_plain = encoded_plain[:BCRYPT_MAX_BYTES]
-    encoded_hash = hashed.encode("utf-8")
-    return bcrypt.checkpw(encoded_plain, encoded_hash)
+    return bcrypt.checkpw(encoded_plain, hashed.encode("utf-8"))
 
 
 def create_access_token(data: dict, expires_delta: timedelta | None = None) -> str:
