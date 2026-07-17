@@ -2,10 +2,6 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 
-// bcrypt 72-byte limit — we enforce this on the client as a character
-// cap so users get immediate feedback instead of a server error.
-const MAX_PASSWORD_LENGTH = 72;
-
 const RegisterPage: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -17,10 +13,6 @@ const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
 
   const validatePassword = (value: string): boolean => {
-    if (value.length > MAX_PASSWORD_LENGTH) {
-      setPasswordError(`Password must be 72 characters or fewer (yours is ${value.length}).`);
-      return false;
-    }
     if (value.length < 8) {
       setPasswordError('Password must be at least 8 characters.');
       return false;
@@ -61,14 +53,13 @@ const RegisterPage: React.FC = () => {
             <input
               type="password" placeholder="Password" required
               value={password} onChange={handlePasswordChange}
-              maxLength={MAX_PASSWORD_LENGTH + 20}
               className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-red-500 outline-none ${passwordError ? 'border-red-400' : 'border-gray-200'}`}
             />
             {passwordError && (
               <p className="mt-1 text-xs text-red-500">{passwordError}</p>
             )}
             <p className="mt-1 text-xs text-gray-400">
-              Must be 8–72 characters.
+              Must be at least 8 characters.
             </p>
           </div>
           <select value={role} onChange={(e) => setRole(e.target.value)}
